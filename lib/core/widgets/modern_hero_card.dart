@@ -43,14 +43,13 @@ class ModernHeroCard extends StatelessWidget {
                   label,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: colors.textSecondary,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0.2,
+                        fontWeight: FontWeight.w500,
                       ),
                 ),
                 const SizedBox(height: 8),
                 MoneyText(
                   amount: CurrencyFormatter.format(amount),
-                  fontSize: 36,
+                  fontSize: 32,
                 ),
                 const SizedBox(height: 10),
                 Container(

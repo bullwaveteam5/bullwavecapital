@@ -26,4 +26,17 @@ class AppRoutes {
   static const String documents = '/documents';
   static const String privacy = '/privacy';
   static const String terms = '/terms';
+
+  // ── Stocks module ──
+  static const String stockDetail = '/stock-detail';
+  static const String watchlist = '/watchlist';
+  static const String stockNews = '/stock-news';
+  static const String stockScreener = '/stock-screener';
+  static const String priceAlerts = '/price-alerts';
+  static const String sipTracker = '/sip-tracker';
+  static const String optionChain = '/option-chain';
+  static const String paperTrading = '/paper-trading';
+  static const String portfolioAnalytics = '/portfolio-analytics';
+  static const String dividendTracker = '/dividend-tracker';
+  static const String aiAssistant = '/ai-assistant';
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/dimensions.dart';
+import '../../../../core/constants/routes.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/loading_card.dart';
@@ -9,6 +11,10 @@ import '../../../../core/widgets/portfolio_card.dart';
 import '../../../../core/widgets/robinhood_card.dart';
 import '../../../../core/widgets/robinhood_line_chart.dart';
 import '../../../../dummy/dummy_data.dart';
+import '../../../stocks/presentation/provider/stock_market_provider.dart';
+import '../../../stocks/presentation/provider/stock_portfolio_provider.dart';
+import '../../../stocks/presentation/widgets/stock_list_tile.dart';
+import '../../../../models/stock_model.dart';
 import '../provider/portfolio_provider.dart';
 
 class PortfolioScreen extends StatelessWidget {
@@ -29,7 +35,10 @@ class PortfolioScreen extends StatelessWidget {
 
         final portfolio = provider.portfolio;
 
-        return SafeArea(
+        return Consumer2<StockMarketProvider, StockPortfolioProvider>(
+          builder: (context, market, stockPortfolio, _) {
+            stockPortfolio.syncWithMarketPrices({for (final s in market.allStocks) s.symbol: s.ltp});
+            return SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppDimensions.paddingMd),
             child: Column(
@@ -42,6 +51,36 @@ class PortfolioScreen extends StatelessWidget {
                   currentValue: portfolio.currentValue,
                   monthlyProfit: portfolio.monthlyProfit,
                   totalProfit: portfolio.totalProfit,
+                ),
+                const SizedBox(height: AppDimensions.paddingLg),
+                SectionHeader(
+                  title: 'Stock Holdings',
+                  actionLabel: 'Analytics',
+                  onAction: () => context.push(AppRoutes.portfolioAnalytics),
+                ),
+                const SizedBox(height: AppDimensions.paddingSm),
+                ...stockPortfolio.holdings.map((StockHoldingModel h) {
+                  final stock = market.getStock(h.symbol);
+                  if (stock == null) return const SizedBox.shrink();
+                  return StockListTile(stock: stock, showWatchlistButton: false);
+                }),
+                const SizedBox(height: AppDimensions.paddingMd),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () => context.push(AppRoutes.dividendTracker),
+                        child: const Text('Dividends'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () => context.push(AppRoutes.sipTracker),
+                        child: const Text('SIP Tracker'),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: AppDimensions.paddingLg),
                 SectionHeader(title: 'Growth Overview'),
@@ -183,6 +222,8 @@ class PortfolioScreen extends StatelessWidget {
               ],
             ),
           ),
+        );
+          },
         );
       },
     );

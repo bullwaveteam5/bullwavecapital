@@ -70,6 +70,26 @@ class ProfileScreen extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             ProfileTile(
+              icon: Icons.candlestick_chart_outlined,
+              title: 'Markets & Stocks',
+              onTap: () => context.go(AppRoutes.invest),
+            ),
+            ProfileTile(
+              icon: Icons.star_rounded,
+              title: 'Watchlist',
+              onTap: () => context.push(AppRoutes.watchlist),
+            ),
+            ProfileTile(
+              icon: Icons.smart_toy_outlined,
+              title: 'AI Stock Assistant',
+              onTap: () => context.push(AppRoutes.aiAssistant),
+            ),
+            ProfileTile(
+              icon: Icons.notifications_active_outlined,
+              title: 'Price Alerts',
+              onTap: () => context.push(AppRoutes.priceAlerts),
+            ),
+            ProfileTile(
               icon: Icons.settings_outlined,
               title: 'Settings',
               onTap: () => context.push(AppRoutes.settings),

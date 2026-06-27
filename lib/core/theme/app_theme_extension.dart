@@ -40,15 +40,15 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
   );
 
   static const light = AppThemeExtension(
-    background: Color(0xFFF8FAFC),
+    background: Color(0xFFF5F5F7),
     surface: Color(0xFFFFFFFF),
-    surfaceSecondary: Color(0xFFF1F5F9),
-    border: Color(0xFFE2E8F0),
-    textPrimary: Color(0xFF0F172A),
-    textSecondary: Color(0xFF64748B),
-    textMuted: Color(0xFF94A3B8),
-    shimmerBase: Color(0xFFE2E8F0),
-    shimmerHighlight: Color(0xFFF1F5F9),
+    surfaceSecondary: Color(0xFFEFEFF4),
+    border: Color(0xFFD1D1D6),
+    textPrimary: Color(0xFF1C1C1E),
+    textSecondary: Color(0xFF3A3A3C),
+    textMuted: Color(0xFF636366),
+    shimmerBase: Color(0xFFE5E5EA),
+    shimmerHighlight: Color(0xFFF5F5F7),
   );
 
   @override

@@ -24,24 +24,20 @@ class QuickActionButton extends StatelessWidget {
     return ScaleTap(
       onTap: onTap,
       child: Container(
-        width: 88,
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+        width: 80,
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
         decoration: AppDecorations.card(context),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: AppDecorations.iconBadge(color),
-              child: Icon(icon, color: color, size: 24),
-            ),
-            const SizedBox(height: 10),
+            Icon(icon, color: color, size: 22),
+            const SizedBox(height: 8),
             Text(
               label,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     color: colors.textPrimary,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 11,
                   ),
               textAlign: TextAlign.center,
               maxLines: 1,
@@ -62,7 +58,7 @@ class QuickActionsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 118,
+      height: 96,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: actions.length,

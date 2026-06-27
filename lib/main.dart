@@ -12,6 +12,9 @@ import 'features/notifications/presentation/provider/notification_provider.dart'
 import 'features/kyc/presentation/provider/kyc_provider.dart';
 import 'features/kyc/presentation/provider/documents_setup_provider.dart';
 import 'features/profile/presentation/provider/app_provider.dart';
+import 'features/stocks/presentation/provider/stock_market_provider.dart';
+import 'features/stocks/presentation/provider/stock_portfolio_provider.dart';
+import 'features/stocks/presentation/provider/stock_features_provider.dart';
 
 void main() {
   runApp(const BullWaveApp());
@@ -34,6 +37,9 @@ class BullWaveApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
         ChangeNotifierProvider(create: (_) => KycProvider()),
         ChangeNotifierProvider(create: (_) => DocumentsSetupProvider()),
+        ChangeNotifierProvider(create: (_) => StockMarketProvider()),
+        ChangeNotifierProvider(create: (_) => StockPortfolioProvider()),
+        ChangeNotifierProvider(create: (_) => StockFeaturesProvider()),
       ],
       child: Consumer<AppProvider>(
         builder: (context, appProvider, _) {

@@ -11,9 +11,9 @@ class AppColors {
   static const Color border = Color(0xFF263041);
 
   // ── Semantic ──
-  static const Color green = Color(0xFF00C853);
-  static const Color greenSoft = Color(0xFF69F0AE);
-  static const Color greenDark = Color(0xFF00A152);
+  static const Color green = Color(0xFF00875A);
+  static const Color greenSoft = Color(0xFF36B37E);
+  static const Color greenDark = Color(0xFF006644);
   static const Color red = Color(0xFFFF4D4F);
   static const Color blue = Color(0xFF3B82F6);
   static const Color yellow = Color(0xFFFACC15);
@@ -42,9 +42,9 @@ class AppColors {
   static const Color shimmerHighlight = border;
 
   static const LinearGradient heroGradientLight = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFFFFFFFF), Color(0xFFF0FFF4)],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFFFFFFFF), Color(0xFFFAFAFA)],
   );
 
   static const LinearGradient heroGradientDark = LinearGradient(

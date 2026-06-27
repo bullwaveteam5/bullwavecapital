@@ -52,7 +52,7 @@ class AppBottomNavigation extends StatelessWidget {
               destinations: List.generate(5, (i) {
                 final items = [
                   (Icons.home_outlined, Icons.home_rounded, 'Home'),
-                  (Icons.trending_up_outlined, Icons.trending_up_rounded, 'Invest'),
+                  (Icons.candlestick_chart_outlined, Icons.candlestick_chart_rounded, 'Markets'),
                   (Icons.pie_chart_outline, Icons.pie_chart_rounded, 'Portfolio'),
                   (Icons.account_balance_wallet_outlined, Icons.account_balance_wallet_rounded, 'Wallet'),
                   (Icons.person_outline, Icons.person_rounded, 'Profile'),

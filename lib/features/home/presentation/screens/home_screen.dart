@@ -14,7 +14,10 @@ import '../../../../core/widgets/portfolio_card.dart';
 import '../../../../core/widgets/robinhood_card.dart';
 import '../../../../dummy/dummy_data.dart';
 import '../../../../models/transaction_model.dart';
+import '../../../../models/stock_model.dart';
 import '../provider/home_provider.dart';
+import '../../../stocks/presentation/provider/stock_market_provider.dart';
+import '../../../stocks/presentation/widgets/stock_list_tile.dart';
 import '../widgets/market_overview.dart';
 import '../widgets/quick_action_button.dart';
 
@@ -70,30 +73,47 @@ class HomeScreen extends StatelessWidget {
                   QuickActionsRow(
                     actions: [
                       QuickActionButton(
-                        icon: Icons.add_rounded,
-                        label: 'Invest',
+                        icon: Icons.candlestick_chart_outlined,
+                        label: 'Markets',
                         color: AppColors.green,
                         onTap: () => context.go(AppRoutes.invest),
                       ),
                       QuickActionButton(
-                        icon: Icons.arrow_upward_rounded,
-                        label: 'Withdraw',
-                        color: AppColors.red,
-                        onTap: () => context.push(AppRoutes.withdraw),
+                        icon: Icons.star_rounded,
+                        label: 'Watchlist',
+                        color: AppColors.yellow,
+                        onTap: () => context.push(AppRoutes.watchlist),
                       ),
                       QuickActionButton(
-                        icon: Icons.receipt_long_outlined,
-                        label: 'Activity',
-                        color: AppColors.blue,
-                        onTap: () => context.push(AppRoutes.transactions),
-                      ),
-                      QuickActionButton(
-                        icon: Icons.headset_mic_outlined,
-                        label: 'Support',
+                        icon: Icons.smart_toy_outlined,
+                        label: 'AI Assist',
                         color: const Color(0xFF8B5CF6),
-                        onTap: () => context.push(AppRoutes.support),
+                        onTap: () => context.push(AppRoutes.aiAssistant),
+                      ),
+                      QuickActionButton(
+                        icon: Icons.newspaper_outlined,
+                        label: 'News',
+                        color: AppColors.blue,
+                        onTap: () => context.push(AppRoutes.stockNews),
                       ),
                     ],
+                  ),
+                  const SizedBox(height: 24),
+                  Consumer<StockMarketProvider>(
+                    builder: (context, market, _) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SectionHeader(
+                            title: 'Trending NSE Stocks',
+                            actionLabel: 'View All',
+                            onAction: () => context.go(AppRoutes.invest),
+                          ),
+                          const SizedBox(height: 8),
+                          ...market.trendingStocks.take(4).map((StockModel s) => StockListTile(stock: s)),
+                        ],
+                      );
+                    },
                   ),
                   const SizedBox(height: 24),
                   SectionHeader(
@@ -103,7 +123,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   SizedBox(
-                    height: 220,
+                    height: 196,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: provider.featuredPlans.take(3).length,
@@ -111,8 +131,9 @@ class HomeScreen extends StatelessWidget {
                       itemBuilder: (context, index) {
                         final plan = provider.featuredPlans[index];
                         return SizedBox(
-                          width: 280,
+                          width: 260,
                           child: InvestmentCard(
+                            compact: true,
                             name: plan.name,
                             minimumInvestment: plan.minimumInvestment,
                             annualReturn: plan.annualReturnRate,

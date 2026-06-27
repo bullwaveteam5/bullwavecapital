@@ -36,7 +36,7 @@ class PrimaryButton extends StatelessWidget {
           onPressed: isLoading ? null : onPressed,
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.green,
-            foregroundColor: Colors.black,
+            foregroundColor: Colors.white,
             disabledBackgroundColor: colors.surfaceSecondary,
             disabledForegroundColor: colors.textMuted,
             minimumSize: const Size(0, AppDimensions.buttonHeight),
@@ -50,7 +50,7 @@ class PrimaryButton extends StatelessWidget {
               ? const SizedBox(
                   height: 22,
                   width: 22,
-                  child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.black),
+                  child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
                 )
               : Row(
                   mainAxisAlignment: MainAxisAlignment.center,

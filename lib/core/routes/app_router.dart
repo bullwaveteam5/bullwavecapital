@@ -5,7 +5,19 @@ import '../../features/authentication/presentation/screens/onboarding_screen.dar
 import '../../features/authentication/presentation/screens/login_screen.dart';
 import '../../features/authentication/presentation/screens/otp_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
-import '../../features/investment/presentation/screens/investment_screen.dart';
+import '../../features/investment/presentation/screens/investment_details_screen.dart';
+import '../../features/stocks/presentation/screens/stock_markets_screen.dart';
+import '../../features/stocks/presentation/screens/stock_detail_screen.dart';
+import '../../features/stocks/presentation/screens/watchlist_screen.dart';
+import '../../features/stocks/presentation/screens/stock_news_screen.dart';
+import '../../features/stocks/presentation/screens/stock_screener_screen.dart';
+import '../../features/stocks/presentation/screens/price_alerts_screen.dart';
+import '../../features/stocks/presentation/screens/sip_tracker_screen.dart';
+import '../../features/stocks/presentation/screens/option_chain_screen.dart';
+import '../../features/stocks/presentation/screens/paper_trading_screen.dart';
+import '../../features/stocks/presentation/screens/portfolio_analytics_screen.dart';
+import '../../features/stocks/presentation/screens/dividend_tracker_screen.dart';
+import '../../features/stocks/presentation/screens/ai_assistant_screen.dart';
 import '../../features/portfolio/presentation/screens/portfolio_screen.dart';
 import '../../features/wallet/presentation/screens/wallet_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
@@ -20,7 +32,6 @@ import '../../features/profile/presentation/screens/referral_screen.dart';
 import '../../features/wallet/presentation/screens/withdraw_screen.dart';
 import '../../features/wallet/presentation/screens/deposit_screen.dart';
 import '../../features/wallet/presentation/screens/deposit_success_screen.dart';
-import '../../features/investment/presentation/screens/investment_details_screen.dart';
 import '../../features/profile/presentation/screens/bank_details_screen.dart';
 import '../../features/profile/presentation/screens/documents_screen.dart';
 import '../../features/profile/presentation/screens/privacy_screen.dart';
@@ -70,7 +81,7 @@ class AppRouter {
           GoRoute(
             path: AppRoutes.invest,
             pageBuilder: (context, state) =>
-                _fadePage(state, const InvestmentScreen()),
+                _fadePage(state, const StockMarketsScreen()),
           ),
           GoRoute(
             path: AppRoutes.portfolio,
@@ -146,6 +157,56 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.terms,
         builder: (context, state) => const TermsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.stockDetail,
+        builder: (context, state) {
+          final symbol = state.uri.queryParameters['symbol'] ?? 'RELIANCE';
+          return StockDetailScreen(symbol: symbol);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.watchlist,
+        builder: (context, state) => const WatchlistScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.stockNews,
+        builder: (context, state) => const StockNewsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.stockScreener,
+        builder: (context, state) => const StockScreenerScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.priceAlerts,
+        builder: (context, state) => const PriceAlertsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.sipTracker,
+        builder: (context, state) => const SipTrackerScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.optionChain,
+        builder: (context, state) {
+          final symbol = state.uri.queryParameters['symbol'] ?? 'NIFTY';
+          return OptionChainScreen(symbol: symbol);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.paperTrading,
+        builder: (context, state) => const PaperTradingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.portfolioAnalytics,
+        builder: (context, state) => const PortfolioAnalyticsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.dividendTracker,
+        builder: (context, state) => const DividendTrackerScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiAssistant,
+        builder: (context, state) => const AiAssistantScreen(),
       ),
     ],
   );

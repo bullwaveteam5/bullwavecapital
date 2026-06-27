@@ -100,6 +100,7 @@ class InvestmentCard extends StatelessWidget {
   final double annualReturn;
   final String risk;
   final VoidCallback? onTap;
+  final bool compact;
 
   const InvestmentCard({
     super.key,
@@ -108,6 +109,7 @@ class InvestmentCard extends StatelessWidget {
     required this.annualReturn,
     this.risk = 'Medium',
     this.onTap,
+    this.compact = false,
   });
 
   @override
@@ -116,7 +118,9 @@ class InvestmentCard extends StatelessWidget {
 
     return RobinhoodCard(
       onTap: onTap,
+      padding: EdgeInsets.all(compact ? 14 : AppDimensions.paddingMd),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -124,54 +128,57 @@ class InvestmentCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   name,
+                  maxLines: compact ? 1 : 2,
+                  overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color: colors.textPrimary,
                         fontWeight: FontWeight.w600,
                       ),
                 ),
               ),
+              const SizedBox(width: 8),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: EdgeInsets.symmetric(
+                  horizontal: compact ? 8 : 10,
+                  vertical: compact ? 3 : 4,
+                ),
                 decoration: BoxDecoration(
-                  color: AppColors.green.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(999),
+                  color: AppColors.green.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
-                  '${annualReturn.toStringAsFixed(1)}% p.a.',
-                  style: const TextStyle(
-                    color: AppColors.green,
+                  '${annualReturn.toStringAsFixed(1)}%',
+                  style: TextStyle(
+                    color: AppColors.greenDark,
                     fontWeight: FontWeight.w600,
-                    fontSize: 12,
+                    fontSize: compact ? 11 : 12,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          _RowLabel(label: 'Estimated Return', value: '${annualReturn.toStringAsFixed(1)}% p.a.', colors: colors),
-          _RowLabel(label: 'Risk', value: risk, colors: colors),
-          _RowLabel(label: 'Min', value: CurrencyFormatter.format(minimumInvestment), colors: colors),
-          const SizedBox(height: 14),
+          SizedBox(height: compact ? 10 : 12),
+          _RowLabel(label: 'Return', value: '${annualReturn.toStringAsFixed(1)}% p.a.', colors: colors, compact: compact),
+          _RowLabel(label: 'Risk', value: risk, colors: colors, compact: compact),
+          _RowLabel(label: 'Min', value: CurrencyFormatter.format(minimumInvestment), colors: colors, compact: compact),
+          SizedBox(height: compact ? 10 : 14),
           ScaleTap(
             onTap: onTap,
             child: Container(
               width: double.infinity,
-              height: 46,
+              height: compact ? 36 : 44,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                gradient: AppColors.accentGradient,
-                borderRadius: BorderRadius.circular(999),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.green.withValues(alpha: 0.25),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+                color: AppColors.green,
+                borderRadius: BorderRadius.circular(10),
               ),
-              child: const Text(
-                'Invest Now',
-                style: TextStyle(color: Colors.black, fontWeight: FontWeight.w800, fontSize: 15),
+              child: Text(
+                'Invest',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: compact ? 13 : 15,
+                ),
               ),
             ),
           ),
@@ -185,18 +192,34 @@ class _RowLabel extends StatelessWidget {
   final String label;
   final String value;
   final AppThemeExtension colors;
+  final bool compact;
 
-  const _RowLabel({required this.label, required this.value, required this.colors});
+  const _RowLabel({
+    required this.label,
+    required this.value,
+    required this.colors,
+    this.compact = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
+      padding: EdgeInsets.only(bottom: compact ? 4 : 6),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(color: colors.textSecondary, fontSize: 13)),
-          Text(value, style: TextStyle(color: colors.textPrimary, fontWeight: FontWeight.w600, fontSize: 13)),
+          Text(
+            label,
+            style: TextStyle(color: colors.textSecondary, fontSize: compact ? 12 : 13),
+          ),
+          Text(
+            value,
+            style: TextStyle(
+              color: colors.textPrimary,
+              fontWeight: FontWeight.w600,
+              fontSize: compact ? 12 : 13,
+            ),
+          ),
         ],
       ),
     );

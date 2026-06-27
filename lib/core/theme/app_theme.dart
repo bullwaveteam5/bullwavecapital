@@ -34,7 +34,7 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colors.background,
       textTheme: AppTypography.forBrightness(colors),
-      fontFamily: GoogleFonts.plusJakartaSans().fontFamily,
+      fontFamily: GoogleFonts.inter().fontFamily,
       extensions: [colors],
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
@@ -64,7 +64,7 @@ class AppTheme {
         iconColor: AppColors.green,
         textColor: colors.textPrimary,
         titleTextStyle: GoogleFonts.inter(
-          fontSize: 16,
+          fontSize: 15,
           fontWeight: FontWeight.w600,
           color: colors.textPrimary,
         ),
@@ -86,13 +86,13 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.green,
-          foregroundColor: Colors.black,
+          foregroundColor: Colors.white,
           minimumSize: const Size(0, AppDimensions.buttonHeight),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(10),
           ),
           elevation: 0,
-          textStyle: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w700),
+          textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -104,8 +104,8 @@ class AppTheme {
             borderRadius: BorderRadius.circular(999),
           ),
           side: BorderSide(
-            color: isDark ? colors.border : Colors.black,
-            width: isDark ? 1 : 1.5,
+            color: isDark ? colors.border : colors.textPrimary.withValues(alpha: 0.2),
+            width: 1,
           ),
           textStyle: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600),
         ),
