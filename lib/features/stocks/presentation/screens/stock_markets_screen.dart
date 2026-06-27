@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/constants/routes.dart';
 import '../../../../core/theme/app_decorations.dart';
 import '../../../../core/theme/colors.dart';
+import '../../../../core/utils/bank_verification_guard.dart';
 import '../provider/stock_market_provider.dart';
 import '../widgets/stock_list_tile.dart';
 import '../widgets/technical_indicators_panel.dart';
@@ -72,7 +73,10 @@ class _StockMarketsScreenState extends State<StockMarketsScreen> {
                           (icon: Icons.smart_toy_outlined, label: 'AI Assist', color: const Color(0xFF8B5CF6), onTap: () => context.push(AppRoutes.aiAssistant)),
                           (icon: Icons.notifications_active_outlined, label: 'Alerts', color: AppColors.red, onTap: () => context.push(AppRoutes.priceAlerts)),
                           (icon: Icons.savings_outlined, label: 'SIP', color: AppColors.green, onTap: () => context.push(AppRoutes.sipTracker)),
-                          (icon: Icons.show_chart_outlined, label: 'Paper Trade', color: AppColors.blue, onTap: () => context.push(AppRoutes.paperTrading)),
+                          (icon: Icons.show_chart_outlined, label: 'Paper Trade', color: AppColors.blue, onTap: () async {
+                            if (!await ensureBankVerified(context)) return;
+                            if (context.mounted) context.push(AppRoutes.paperTrading);
+                          }),
                           (icon: Icons.account_balance_outlined, label: 'F&O Chain', color: const Color(0xFF6366F1), onTap: () => context.push('${AppRoutes.optionChain}?symbol=NIFTY')),
                         ],
                       ),

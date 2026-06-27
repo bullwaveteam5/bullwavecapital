@@ -18,8 +18,8 @@ class AppTheme {
 
     final colorScheme = ColorScheme(
       brightness: isDark ? Brightness.dark : Brightness.light,
-      primary: AppColors.green,
-      onPrimary: Colors.black,
+      primary: AppColors.brandOrange,
+      onPrimary: Colors.white,
       secondary: AppColors.blue,
       onSecondary: Colors.white,
       error: AppColors.red,
@@ -34,7 +34,7 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colors.background,
       textTheme: AppTypography.forBrightness(colors),
-      fontFamily: GoogleFonts.inter().fontFamily,
+      fontFamily: GoogleFonts.plusJakartaSans().fontFamily,
       extensions: [colors],
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
@@ -61,38 +61,42 @@ class AppTheme {
         ),
       ),
       listTileTheme: ListTileThemeData(
-        iconColor: AppColors.green,
+        iconColor: AppColors.brandOrange,
         textColor: colors.textPrimary,
-        titleTextStyle: GoogleFonts.inter(
+        titleTextStyle: GoogleFonts.plusJakartaSans(
           fontSize: 15,
           fontWeight: FontWeight.w600,
           color: colors.textPrimary,
         ),
-        subtitleTextStyle: GoogleFonts.inter(
+        subtitleTextStyle: GoogleFonts.plusJakartaSans(
           fontSize: 13,
           color: colors.textSecondary,
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: colors.surface,
-        indicatorColor: AppColors.green.withValues(alpha: 0.15),
+        indicatorColor: AppColors.brandOrange.withValues(alpha: 0.15),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return TextStyle(color: AppColors.green, fontWeight: FontWeight.w600, fontSize: 12);
+            return TextStyle(
+              color: AppColors.brandOrange,
+              fontWeight: FontWeight.w700,
+              fontSize: 12,
+            );
           }
           return TextStyle(color: colors.textMuted, fontSize: 12);
         }),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.green,
+          backgroundColor: AppColors.brandOrange,
           foregroundColor: Colors.white,
           minimumSize: const Size(0, AppDimensions.buttonHeight),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(999),
           ),
           elevation: 0,
-          textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600),
+          textStyle: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w700),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -107,7 +111,7 @@ class AppTheme {
             color: isDark ? colors.border : colors.textPrimary.withValues(alpha: 0.2),
             width: 1,
           ),
-          textStyle: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600),
+          textStyle: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -127,7 +131,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
-          borderSide: const BorderSide(color: AppColors.green, width: 2),
+          borderSide: const BorderSide(color: AppColors.brandOrange, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
@@ -138,17 +142,17 @@ class AppTheme {
       ),
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) return AppColors.green;
+          if (states.contains(WidgetState.selected)) return AppColors.brandOrange;
           return Colors.transparent;
         }),
-        checkColor: WidgetStateProperty.all(Colors.black),
+        checkColor: WidgetStateProperty.all(Colors.white),
         side: BorderSide(color: colors.border),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       ),
       chipTheme: ChipThemeData(
         backgroundColor: colors.surfaceSecondary,
-        selectedColor: AppColors.green.withValues(alpha: 0.15),
-        labelStyle: GoogleFonts.inter(fontSize: 13, color: colors.textPrimary),
+        selectedColor: AppColors.brandOrange.withValues(alpha: 0.15),
+        labelStyle: GoogleFonts.plusJakartaSans(fontSize: 13, color: colors.textPrimary),
         side: BorderSide(color: colors.border),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
       ),
@@ -156,11 +160,11 @@ class AppTheme {
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: colors.surfaceSecondary,
-        contentTextStyle: GoogleFonts.inter(color: colors.textPrimary),
+        contentTextStyle: GoogleFonts.plusJakartaSans(color: colors.textPrimary),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       splashFactory: InkRipple.splashFactory,
-      highlightColor: AppColors.green.withValues(alpha: 0.06),
+      highlightColor: AppColors.brandOrange.withValues(alpha: 0.06),
     );
   }
 }

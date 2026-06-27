@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/constants/assets.dart';
 import '../../../../core/constants/dimensions.dart';
 import '../../../../core/constants/routes.dart';
 import '../../../../core/theme/colors.dart';
-import '../../../../core/widgets/primary_button.dart';
 import '../../../profile/presentation/provider/app_provider.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -22,25 +19,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static const _pages = [
     _OnboardingPageData(
-      icon: Icons.trending_up_rounded,
-      title: 'Grow Your Wealth',
-      description:
-          'Invest in premium plans with up to 18% annual returns. Start building your financial future today.',
-      accentColor: AppColors.accent,
+      icon: Icons.candlestick_chart_rounded,
+      title: 'Trade NSE Stocks',
+      description: 'Buy & sell stocks with live prices, charts, and smart insights.',
     ),
     _OnboardingPageData(
-      icon: Icons.security_rounded,
+      icon: Icons.verified_user_outlined,
       title: 'Safe & Secure',
-      description:
-          'Your investments are protected with bank-grade security, KYC verification, and regulatory compliance.',
-      accentColor: AppColors.primaryLight,
+      description: 'Bank-verified accounts, KYC compliance, and secure payouts.',
     ),
     _OnboardingPageData(
-      icon: Icons.account_balance_wallet_rounded,
-      title: 'Easy Withdrawals',
-      description:
-          'Get monthly profits credited to your wallet. Withdraw anytime to your linked bank account.',
-      accentColor: AppColors.accent,
+      icon: Icons.account_balance_wallet_outlined,
+      title: 'Grow Your Wealth',
+      description: 'Invest in premium plans and track portfolio performance easily.',
     ),
   ];
 
@@ -59,7 +50,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (_currentPage < _pages.length - 1) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 400),
-        curve: Curves.easeInOut,
+        curve: Curves.easeInOutCubic,
       );
     } else {
       _finishOnboarding();
@@ -69,6 +60,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.brandOrange,
       body: SafeArea(
         child: Column(
           children: [
@@ -79,7 +71,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Text(
                   'Skip',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColors.textSecondary,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
                       ),
                 ),
               ),
@@ -98,40 +91,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        if (index == 0)
-                          Hero(
-                            tag: 'logo',
-                            child: SvgPicture.asset(
-                              AppAssets.logo,
-                              height: 72,
-                            ),
-                          )
-                        else
-                          Container(
-                            width: 120,
-                            height: 120,
-                            decoration: BoxDecoration(
-                              color: page.accentColor.withValues(alpha: 0.12),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              page.icon,
-                              size: 56,
-                              color: page.accentColor,
-                            ),
-                          ),
+                        Icon(page.icon, size: 96, color: Colors.white),
                         const SizedBox(height: AppDimensions.paddingXl),
                         Text(
                           page.title,
-                          style: Theme.of(context).textTheme.headlineLarge,
+                          style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                              ),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: AppDimensions.paddingMd),
                         Text(
                           page.description,
                           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: AppColors.textSecondary,
+                                color: Colors.white.withValues(alpha: 0.82),
                                 height: 1.5,
+                                fontWeight: FontWeight.w400,
                               ),
                           textAlign: TextAlign.center,
                         ),
@@ -148,12 +124,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 (index) => AnimatedContainer(
                   duration: const Duration(milliseconds: 300),
                   margin: const EdgeInsets.symmetric(horizontal: 4),
-                  width: _currentPage == index ? 24 : 8,
+                  width: _currentPage == index ? 22 : 8,
                   height: 8,
                   decoration: BoxDecoration(
                     color: _currentPage == index
-                        ? AppColors.primary
-                        : AppColors.border,
+                        ? Colors.white
+                        : Colors.white.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -161,10 +137,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             const SizedBox(height: AppDimensions.paddingLg),
             Padding(
-              padding: const EdgeInsets.all(AppDimensions.paddingLg),
-              child: PrimaryButton(
-                label: _currentPage == _pages.length - 1 ? 'Get Started' : 'Next',
-                onPressed: _nextPage,
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+              child: SizedBox(
+                width: double.infinity,
+                height: AppDimensions.buttonHeight,
+                child: ElevatedButton(
+                  onPressed: _nextPage,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: AppColors.brandOrange,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    textStyle: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 16,
+                    ),
+                  ),
+                  child: Text(
+                    _currentPage == _pages.length - 1 ? 'Get Started' : 'Next',
+                  ),
+                ),
               ),
             ),
           ],
@@ -178,12 +172,10 @@ class _OnboardingPageData {
   final IconData icon;
   final String title;
   final String description;
-  final Color accentColor;
 
   const _OnboardingPageData({
     required this.icon,
     required this.title,
     required this.description,
-    required this.accentColor,
   });
 }

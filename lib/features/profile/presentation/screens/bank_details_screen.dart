@@ -1,82 +1,147 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/constants/dimensions.dart';
+import '../../../../core/constants/routes.dart';
+import '../../../../core/theme/app_theme_extension.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/widgets/custom_app_bar.dart';
-import '../../../../dummy/dummy_data.dart';
+import '../../../../core/widgets/primary_button.dart';
+import '../../../kyc/presentation/provider/bank_verification_provider.dart';
 
 class BankDetailsScreen extends StatelessWidget {
   const BankDetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final wallet = DummyData.wallet;
+    final bank = context.watch<BankVerificationProvider>();
+    final colors = context.appColors;
 
     return Scaffold(
       appBar: const CustomAppBar(title: 'Bank Details'),
-      body: Padding(
+      body: ListView(
         padding: const EdgeInsets.all(AppDimensions.paddingMd),
-        child: Column(
-          children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(AppDimensions.paddingLg),
-                child: Column(
-                  children: [
-                    const Icon(Icons.account_balance, size: 48, color: AppColors.primary),
-                    const SizedBox(height: 16),
-                    _BankRow(label: 'Bank Name', value: wallet.bankName),
-                    _BankRow(label: 'Account Number', value: wallet.accountNumber),
-                    _BankRow(label: 'IFSC Code', value: wallet.ifsc),
-                    _BankRow(label: 'Account Type', value: 'Savings'),
-                    _BankRow(label: 'Status', value: 'Verified', valueColor: AppColors.success),
-                  ],
-                ),
+        children: [
+          if (bank.isVerified) ...[
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.green.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.green.withValues(alpha: 0.2)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.verified_outlined, color: AppColors.green),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Verified',
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: colors.textPrimary,
+                              ),
+                        ),
+                        Text(
+                          'Your bank account is linked for trading & payouts.',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-            const Spacer(),
+            const SizedBox(height: 20),
+            _InfoCard(
+              items: [
+                _InfoRow('Account Holder', bank.accountHolderName),
+                _InfoRow('Bank Name', bank.bankName),
+                _InfoRow('Account Number', bank.maskedAccountNumber),
+                _InfoRow('IFSC Code', bank.ifscCode),
+                _InfoRow('PAN', bank.panNumber),
+              ],
+            ),
+            const SizedBox(height: 20),
             OutlinedButton(
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Bank update request submitted')),
-                );
-              },
+              onPressed: () => context.push(AppRoutes.bankVerification),
               child: const Text('Update Bank Details'),
             ),
+          ] else ...[
+            Icon(Icons.account_balance_outlined, size: 56, color: colors.textMuted),
+            const SizedBox(height: 16),
+            Text(
+              'No bank account linked',
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Link your bank account to buy stocks, invest in plans, and withdraw funds.',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: colors.textSecondary,
+                  ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            PrimaryButton(
+              label: 'Link Bank Account',
+              onPressed: () => context.push(AppRoutes.bankVerification),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }
 }
 
-class _BankRow extends StatelessWidget {
-  final String label;
-  final String value;
-  final Color? valueColor;
+class _InfoCard extends StatelessWidget {
+  final List<_InfoRow> items;
 
-  const _BankRow({
-    required this.label,
-    required this.value,
-    this.valueColor,
-  });
+  const _InfoCard({required this.items});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(label, style: Theme.of(context).textTheme.bodyMedium),
-          Text(
-            value,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: valueColor,
-                  fontWeight: FontWeight.w600,
+    final colors = context.appColors;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: colors.surfaceSecondary,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colors.border),
+      ),
+      child: Column(
+        children: items
+            .map(
+              (item) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(item.label, style: Theme.of(context).textTheme.bodyMedium),
+                    Text(
+                      item.value,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                    ),
+                  ],
                 ),
-          ),
-        ],
+              ),
+            )
+            .toList(),
       ),
     );
   }
+}
+
+class _InfoRow {
+  final String label;
+  final String value;
+  const _InfoRow(this.label, this.value);
 }

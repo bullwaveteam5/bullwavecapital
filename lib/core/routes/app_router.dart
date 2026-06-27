@@ -26,14 +26,13 @@ import '../../features/notifications/presentation/screens/notifications_screen.d
 import '../../features/support/presentation/screens/support_screen.dart';
 import '../../features/kyc/presentation/screens/kyc_screen.dart';
 import '../../features/kyc/presentation/screens/kyc_success_screen.dart';
-import '../../features/kyc/presentation/screens/documents_setup_screen.dart';
+import '../../features/kyc/presentation/screens/bank_verification_screen.dart';
 import '../../features/profile/presentation/screens/settings_screen.dart';
 import '../../features/profile/presentation/screens/referral_screen.dart';
+import '../../features/profile/presentation/screens/bank_details_screen.dart';
 import '../../features/wallet/presentation/screens/withdraw_screen.dart';
 import '../../features/wallet/presentation/screens/deposit_screen.dart';
 import '../../features/wallet/presentation/screens/deposit_success_screen.dart';
-import '../../features/profile/presentation/screens/bank_details_screen.dart';
-import '../../features/profile/presentation/screens/documents_screen.dart';
 import '../../features/profile/presentation/screens/privacy_screen.dart';
 import '../../features/profile/presentation/screens/terms_screen.dart';
 import '../widgets/main_shell.dart';
@@ -67,8 +66,8 @@ class AppRouter {
         builder: (context, state) => const OtpScreen(),
       ),
       GoRoute(
-        path: AppRoutes.documentsSetup,
-        builder: (context, state) => const DocumentsSetupScreen(),
+        path: AppRoutes.bankVerification,
+        builder: (context, state) => const BankVerificationScreen(),
       ),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
@@ -145,10 +144,6 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.bankDetails,
         builder: (context, state) => const BankDetailsScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.documents,
-        builder: (context, state) => const DocumentsScreen(),
       ),
       GoRoute(
         path: AppRoutes.privacy,

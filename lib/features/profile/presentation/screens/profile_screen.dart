@@ -100,11 +100,6 @@ class ProfileScreen extends StatelessWidget {
               onTap: () => context.push(AppRoutes.bankDetails),
             ),
             ProfileTile(
-              icon: Icons.folder_outlined,
-              title: 'Documents',
-              onTap: () => context.push(AppRoutes.documents),
-            ),
-            ProfileTile(
               icon: Icons.notifications_outlined,
               title: 'Notifications',
               onTap: () => context.push(AppRoutes.notifications),

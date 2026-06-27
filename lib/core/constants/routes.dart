@@ -5,7 +5,7 @@ class AppRoutes {
   static const String onboarding = '/onboarding';
   static const String login = '/login';
   static const String otp = '/otp';
-  static const String documentsSetup = '/documents-setup';
+  static const String bankVerification = '/bank-verification';
   static const String home = '/home';
   static const String invest = '/invest';
   static const String portfolio = '/portfolio';
@@ -23,7 +23,6 @@ class AppRoutes {
   static const String depositSuccess = '/deposit/success';
   static const String investmentDetails = '/investment-details';
   static const String bankDetails = '/bank-details';
-  static const String documents = '/documents';
   static const String privacy = '/privacy';
   static const String terms = '/terms';
 

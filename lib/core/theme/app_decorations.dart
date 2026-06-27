@@ -11,9 +11,21 @@ class AppDecorations {
 
     return BoxDecoration(
       color: isDark ? null : c.surface,
-      gradient: isDark ? AppColors.heroGradientDark : null,
+      gradient: isDark
+          ? AppColors.heroGradientDark
+          : LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                AppColors.brandOrange.withValues(alpha: 0.1),
+                c.surface,
+              ],
+            ),
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: c.border, width: 1),
+      border: Border.all(
+        color: isDark ? c.border : AppColors.brandOrange.withValues(alpha: 0.18),
+        width: 1,
+      ),
       boxShadow: isDark
           ? []
           : [
@@ -49,7 +61,7 @@ class AppDecorations {
       boxShadow: glow
           ? [
               BoxShadow(
-                color: (glowColor ?? AppColors.green).withValues(alpha: 0.12),
+                color: (glowColor ?? AppColors.brandOrange).withValues(alpha: 0.12),
                 blurRadius: 16,
               ),
             ]
@@ -101,7 +113,7 @@ class AppDecorations {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.green, width: 1.5),
+        borderSide: const BorderSide(color: AppColors.brandOrange, width: 1.5),
       ),
     );
   }

@@ -45,7 +45,7 @@ class AppBottomNavigation extends StatelessWidget {
               onDestinationSelected: onTap,
               backgroundColor: Colors.transparent,
               elevation: 0,
-              indicatorColor: AppColors.green.withValues(alpha: 0.14),
+              indicatorColor: AppColors.brandOrange.withValues(alpha: 0.14),
               surfaceTintColor: Colors.transparent,
               labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
               animationDuration: const Duration(milliseconds: 250),
@@ -60,7 +60,7 @@ class AppBottomNavigation extends StatelessWidget {
                 final (icon, selectedIcon, label) = items[i];
                 return NavigationDestination(
                   icon: Icon(icon, color: colors.textMuted, size: 22),
-                  selectedIcon: Icon(selectedIcon, color: AppColors.green, size: 24),
+                  selectedIcon: Icon(selectedIcon, color: AppColors.brandOrange, size: 24),
                   label: label,
                 );
               }),

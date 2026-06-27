@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 
-/// Robinhood-style fintech color system (dark mode first).
+/// WaveGo-style bold orange brand palette.
 class AppColors {
   AppColors._();
+
+  // ── Brand ──
+  static const Color brandOrange = Color(0xFFE8971E);
+  static const Color brandOrangeDark = Color(0xFFD17A0A);
+  static const Color brandOrangeLight = Color(0xFFF2A033);
+  static const Color brandPurple = Color(0xFF6B46C1);
 
   // ── Backgrounds ──
   static const Color background = Color(0xFF0B0F14);
@@ -11,10 +17,10 @@ class AppColors {
   static const Color border = Color(0xFF263041);
 
   // ── Semantic ──
-  static const Color green = Color(0xFF00875A);
-  static const Color greenSoft = Color(0xFF36B37E);
-  static const Color greenDark = Color(0xFF006644);
-  static const Color red = Color(0xFFFF4D4F);
+  static const Color green = Color(0xFF16A34A);
+  static const Color greenSoft = Color(0xFF22C55E);
+  static const Color greenDark = Color(0xFF15803D);
+  static const Color red = Color(0xFFEF4444);
   static const Color blue = Color(0xFF3B82F6);
   static const Color yellow = Color(0xFFFACC15);
   static const Color secondary = Color(0xFF5F259F);
@@ -25,10 +31,10 @@ class AppColors {
   static const Color textMuted = Color(0xFF6B7280);
   static const Color textDisabled = Color(0xFF3B4252);
 
-  // ── Aliases (used across existing widgets) ──
-  static const Color primary = green;
-  static const Color accent = green;
-  static const Color accentLight = greenSoft;
+  // ── Aliases ──
+  static const Color primary = brandOrange;
+  static const Color accent = brandOrange;
+  static const Color accentLight = brandOrangeLight;
   static const Color primaryLight = surfaceSecondary;
   static const Color primaryDark = background;
   static const Color card = surface;
@@ -42,9 +48,9 @@ class AppColors {
   static const Color shimmerHighlight = border;
 
   static const LinearGradient heroGradientLight = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color(0xFFFFFFFF), Color(0xFFFAFAFA)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFFE8971E), Color(0xFFF2A033)],
   );
 
   static const LinearGradient heroGradientDark = LinearGradient(
@@ -56,32 +62,36 @@ class AppColors {
   static const LinearGradient accentGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF00C853), Color(0xFF00E676)],
+    colors: [Color(0xFFE8971E), Color(0xFFF2A033)],
   );
 
-  // Chart gradient fill
   static const LinearGradient chartFillGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0x4000C805), Color(0x0000C805)],
+    colors: [Color(0x40E8971E), Color(0x00E8971E)],
   );
 
   static const LinearGradient greenGlowGradient = LinearGradient(
-    colors: [Color(0x3300C805), Color(0x0000C805)],
+    colors: [Color(0x33E8971E), Color(0x00E8971E)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
-  /// Legacy alias — maps to dark surface gradient
   static const LinearGradient paytmHeaderGradient = LinearGradient(
-    colors: [surface, surfaceSecondary],
+    colors: [brandOrange, brandOrangeDark],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [surfaceSecondary, surface],
+    colors: [brandOrange, brandOrangeLight],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient splashGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFFE8971E), Color(0xFFD17A0A)],
   );
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/theme/colors.dart';
+import '../../../../core/utils/bank_verification_guard.dart';
 import '../../../../core/widgets/custom_app_bar.dart';
 import '../provider/stock_features_provider.dart';
 
@@ -20,14 +21,32 @@ class PaperTradingScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: () => features.placePaperTrade(symbol: 'RELIANCE', side: 'BUY', qty: 10, price: 2950),
+                      onPressed: () async {
+                        if (!await ensureBankVerified(context)) return;
+                        if (!context.mounted) return;
+                        features.placePaperTrade(
+                          symbol: 'RELIANCE',
+                          side: 'BUY',
+                          qty: 10,
+                          price: 2950,
+                        );
+                      },
                       child: const Text('Buy RELIANCE'),
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: OutlinedButton(
-                      onPressed: () => features.placePaperTrade(symbol: 'TCS', side: 'SELL', qty: 5, price: 4120),
+                      onPressed: () async {
+                        if (!await ensureBankVerified(context)) return;
+                        if (!context.mounted) return;
+                        features.placePaperTrade(
+                          symbol: 'TCS',
+                          side: 'SELL',
+                          qty: 5,
+                          price: 4120,
+                        );
+                      },
                       child: const Text('Sell TCS'),
                     ),
                   ),

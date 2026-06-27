@@ -6,6 +6,7 @@ import '../../../../core/constants/routes.dart';
 import '../../../../core/theme/app_decorations.dart';
 import '../../../../core/theme/app_theme_extension.dart';
 import '../../../../core/theme/colors.dart';
+import '../../../../core/utils/bank_verification_guard.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/money_text.dart';
 import '../../../../core/widgets/portfolio_card.dart';
@@ -116,6 +117,8 @@ class _InvestmentScreenState extends State<InvestmentScreen> {
                   isLoading: provider.isLoading,
                   icon: Icons.trending_up,
                   onPressed: () async {
+                    if (!await ensureBankVerified(context)) return;
+                    if (!context.mounted) return;
                     final router = GoRouter.of(context);
                     final success = await provider.invest();
                     if (!context.mounted) return;

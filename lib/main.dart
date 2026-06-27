@@ -10,7 +10,7 @@ import 'features/wallet/presentation/provider/wallet_provider.dart';
 import 'features/transactions/presentation/provider/transaction_provider.dart';
 import 'features/notifications/presentation/provider/notification_provider.dart';
 import 'features/kyc/presentation/provider/kyc_provider.dart';
-import 'features/kyc/presentation/provider/documents_setup_provider.dart';
+import 'features/kyc/presentation/provider/bank_verification_provider.dart';
 import 'features/profile/presentation/provider/app_provider.dart';
 import 'features/stocks/presentation/provider/stock_market_provider.dart';
 import 'features/stocks/presentation/provider/stock_portfolio_provider.dart';
@@ -36,7 +36,7 @@ class BullWaveApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => TransactionProvider()),
         ChangeNotifierProvider(create: (_) => NotificationProvider()),
         ChangeNotifierProvider(create: (_) => KycProvider()),
-        ChangeNotifierProvider(create: (_) => DocumentsSetupProvider()),
+        ChangeNotifierProvider(create: (_) => BankVerificationProvider()),
         ChangeNotifierProvider(create: (_) => StockMarketProvider()),
         ChangeNotifierProvider(create: (_) => StockPortfolioProvider()),
         ChangeNotifierProvider(create: (_) => StockFeaturesProvider()),

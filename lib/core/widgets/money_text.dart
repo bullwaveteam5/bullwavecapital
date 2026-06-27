@@ -104,7 +104,7 @@ class SectionHeader extends StatelessWidget {
             child: Text(
               actionLabel!,
               style: TextStyle(
-                color: AppColors.greenDark,
+                color: AppColors.brandOrangeDark,
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
               ),

@@ -1,36 +1,39 @@
 import 'package:flutter/material.dart';
 
-class DocumentsSetupProvider extends ChangeNotifier {
+enum BankVerificationStep { details, verify, success }
+
+class BankVerificationProvider extends ChangeNotifier {
   String accountHolderName = '';
   String bankName = '';
   String accountNumber = '';
   String ifscCode = '';
   String panNumber = '';
-  bool panUploaded = false;
-  bool bankProofUploaded = false;
-  bool aadhaarUploaded = false;
-  bool isSubmitting = false;
-  bool isCompleted = false;
+  BankVerificationStep step = BankVerificationStep.details;
+  bool isVerifying = false;
+  bool isVerified = false;
 
   bool get isFormValid =>
       accountHolderName.length >= 3 &&
       bankName.length >= 3 &&
       accountNumber.length >= 9 &&
       _isValidIfsc(ifscCode) &&
-      _isValidPan(panNumber) &&
-      panUploaded &&
-      bankProofUploaded;
+      _isValidPan(panNumber);
+
+  String get maskedAccountNumber {
+    if (accountNumber.length < 4) return accountNumber;
+    return '•••• ${accountNumber.substring(accountNumber.length - 4)}';
+  }
 
   double get progress {
+    if (isVerified) return 1;
+    if (step == BankVerificationStep.verify) return 0.75;
     var filled = 0;
     if (accountHolderName.isNotEmpty) filled++;
     if (bankName.isNotEmpty) filled++;
     if (accountNumber.isNotEmpty) filled++;
     if (_isValidIfsc(ifscCode)) filled++;
     if (_isValidPan(panNumber)) filled++;
-    if (panUploaded) filled++;
-    if (bankProofUploaded) filled++;
-    return filled / 7;
+    return filled / 5 * 0.6;
   }
 
   void updateAccountHolder(String value) {
@@ -58,30 +61,28 @@ class DocumentsSetupProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void uploadPan() {
-    panUploaded = true;
-    notifyListeners();
-  }
-
-  void uploadBankProof() {
-    bankProofUploaded = true;
-    notifyListeners();
-  }
-
-  void uploadAadhaar() {
-    aadhaarUploaded = true;
-    notifyListeners();
-  }
-
-  Future<bool> submit() async {
+  bool proceedToVerify() {
     if (!isFormValid) return false;
-    isSubmitting = true;
-    notifyListeners();
-    await Future.delayed(const Duration(milliseconds: 1200));
-    isSubmitting = false;
-    isCompleted = true;
+    step = BankVerificationStep.verify;
     notifyListeners();
     return true;
+  }
+
+  Future<bool> verifyAccount() async {
+    if (!isFormValid) return false;
+    isVerifying = true;
+    notifyListeners();
+    await Future.delayed(const Duration(seconds: 2));
+    isVerifying = false;
+    isVerified = true;
+    step = BankVerificationStep.success;
+    notifyListeners();
+    return true;
+  }
+
+  void resetToDetails() {
+    step = BankVerificationStep.details;
+    notifyListeners();
   }
 
   bool _isValidIfsc(String value) {

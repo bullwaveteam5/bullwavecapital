@@ -169,7 +169,7 @@ class InvestmentCard extends StatelessWidget {
               height: compact ? 36 : 44,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppColors.green,
+                color: AppColors.brandOrange,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(

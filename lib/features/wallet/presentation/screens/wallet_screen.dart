@@ -6,6 +6,7 @@ import '../../../../core/constants/routes.dart';
 import '../../../../core/theme/app_decorations.dart';
 import '../../../../core/theme/app_theme_extension.dart';
 import '../../../../core/theme/colors.dart';
+import '../../../../core/utils/bank_verification_guard.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/loading_card.dart';
 import '../../../../core/widgets/money_text.dart';
@@ -68,7 +69,10 @@ class WalletScreen extends StatelessWidget {
                               label: 'Add Money',
                               icon: Icons.add_rounded,
                               compact: true,
-                              onPressed: () => context.push(AppRoutes.deposit),
+                              onPressed: () async {
+                                if (!await ensureBankVerified(context)) return;
+                                if (context.mounted) context.push(AppRoutes.deposit);
+                              },
                             ),
                           ),
                           const SizedBox(width: 10),
@@ -77,7 +81,10 @@ class WalletScreen extends StatelessWidget {
                               label: 'Withdraw',
                               icon: Icons.arrow_upward_rounded,
                               compact: true,
-                              onPressed: () => context.push(AppRoutes.withdraw),
+                              onPressed: () async {
+                                if (!await ensureBankVerified(context)) return;
+                                if (context.mounted) context.push(AppRoutes.withdraw);
+                              },
                             ),
                           ),
                         ],

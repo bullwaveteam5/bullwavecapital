@@ -7,7 +7,6 @@ import '../../../../core/theme/app_theme_extension.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/widgets/otp_box.dart';
 import '../../../../core/widgets/primary_button.dart';
-import '../../../kyc/presentation/provider/documents_setup_provider.dart';
 import '../provider/auth_provider.dart';
 
 class OtpScreen extends StatefulWidget {
@@ -53,16 +52,13 @@ class _OtpScreenState extends State<OtpScreen> {
     if (_otp.length != 6 || auth.isLoading) return;
 
     final router = GoRouter.of(context);
-    final docs = context.read<DocumentsSetupProvider>();
     final messenger = ScaffoldMessenger.of(context);
 
     final success = await auth.verifyOtp(_otp);
     if (!mounted) return;
 
     if (success) {
-      router.go(
-        docs.isCompleted ? AppRoutes.home : AppRoutes.documentsSetup,
-      );
+      router.go(AppRoutes.home);
     } else {
       messenger.showSnackBar(
         SnackBar(

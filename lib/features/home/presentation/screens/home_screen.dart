@@ -5,6 +5,7 @@ import '../../../../core/constants/dimensions.dart';
 import '../../../../core/constants/routes.dart';
 import '../../../../core/theme/app_decorations.dart';
 import '../../../../core/theme/colors.dart';
+import '../../../../core/utils/bank_verification_guard.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/loading_card.dart';
 import '../../../../core/widgets/modern_hero_card.dart';
@@ -12,6 +13,7 @@ import '../../../../core/widgets/modern_screen_header.dart';
 import '../../../../core/widgets/money_text.dart';
 import '../../../../core/widgets/portfolio_card.dart';
 import '../../../../core/widgets/robinhood_card.dart';
+import '../../../../core/widgets/staggered_entrance.dart';
 import '../../../../dummy/dummy_data.dart';
 import '../../../../models/transaction_model.dart';
 import '../../../../models/stock_model.dart';
@@ -21,9 +23,14 @@ import '../../../stocks/presentation/widgets/stock_list_tile.dart';
 import '../widgets/market_overview.dart';
 import '../widgets/quick_action_button.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Consumer<HomeProvider>(
@@ -42,7 +49,7 @@ class HomeScreen extends StatelessWidget {
 
         return SafeArea(
           child: RefreshIndicator(
-            color: AppColors.green,
+            color: AppColors.brandOrange,
             onRefresh: provider.refresh,
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
@@ -50,108 +57,141 @@ class HomeScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ModernScreenHeader(
-                    subtitle: GreetingHelper.getGreeting(),
-                    title: DummyData.user.name.split(' ').first,
-                    avatarUrl: DummyData.user.avatarUrl,
-                    notificationCount: 2,
-                    onNotificationTap: () => context.push(AppRoutes.notifications),
+                  StaggeredEntrance(
+                    index: 0,
+                    child: ModernScreenHeader(
+                      subtitle: GreetingHelper.getGreeting(),
+                      title: DummyData.user.name.split(' ').first,
+                      avatarUrl: DummyData.user.avatarUrl,
+                      notificationCount: 2,
+                      onNotificationTap: () => context.push(AppRoutes.notifications),
+                    ),
                   ),
                   const SizedBox(height: 20),
-                  ModernHeroCard(
-                    label: 'Portfolio Balance',
-                    amount: portfolio.currentValue,
-                    changeAmount: portfolio.monthlyProfit,
-                    changePrefix: 'Today',
-                    chartValues: chartValues,
+                  StaggeredEntrance(
+                    index: 1,
+                    child: ModernHeroCard(
+                      label: 'Portfolio Balance',
+                      amount: portfolio.currentValue,
+                      changeAmount: portfolio.monthlyProfit,
+                      changePrefix: 'Today',
+                      chartValues: chartValues,
+                    ),
                   ),
                   const SizedBox(height: 24),
-                  MarketOverview(indices: provider.marketIndices),
-                  const SizedBox(height: 24),
-                  const SectionHeader(title: 'Quick Actions'),
-                  const SizedBox(height: 12),
-                  QuickActionsRow(
-                    actions: [
-                      QuickActionButton(
-                        icon: Icons.candlestick_chart_outlined,
-                        label: 'Markets',
-                        color: AppColors.green,
-                        onTap: () => context.go(AppRoutes.invest),
-                      ),
-                      QuickActionButton(
-                        icon: Icons.star_rounded,
-                        label: 'Watchlist',
-                        color: AppColors.yellow,
-                        onTap: () => context.push(AppRoutes.watchlist),
-                      ),
-                      QuickActionButton(
-                        icon: Icons.smart_toy_outlined,
-                        label: 'AI Assist',
-                        color: const Color(0xFF8B5CF6),
-                        onTap: () => context.push(AppRoutes.aiAssistant),
-                      ),
-                      QuickActionButton(
-                        icon: Icons.newspaper_outlined,
-                        label: 'News',
-                        color: AppColors.blue,
-                        onTap: () => context.push(AppRoutes.stockNews),
-                      ),
-                    ],
+                  StaggeredEntrance(
+                    index: 2,
+                    child: MarketOverview(indices: provider.marketIndices),
                   ),
                   const SizedBox(height: 24),
-                  Consumer<StockMarketProvider>(
-                    builder: (context, market, _) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SectionHeader(
-                            title: 'Trending NSE Stocks',
-                            actionLabel: 'View All',
-                            onAction: () => context.go(AppRoutes.invest),
-                          ),
-                          const SizedBox(height: 8),
-                          ...market.trendingStocks.take(4).map((StockModel s) => StockListTile(stock: s)),
-                        ],
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 24),
-                  SectionHeader(
-                    title: 'Featured Plans',
-                    actionLabel: 'View All',
-                    onAction: () => context.go(AppRoutes.invest),
+                  StaggeredEntrance(
+                    index: 3,
+                    child: const SectionHeader(title: 'Quick Actions'),
                   ),
                   const SizedBox(height: 12),
-                  SizedBox(
-                    height: 196,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: provider.featuredPlans.take(3).length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 12),
-                      itemBuilder: (context, index) {
-                        final plan = provider.featuredPlans[index];
-                        return SizedBox(
-                          width: 260,
-                          child: InvestmentCard(
-                            compact: true,
-                            name: plan.name,
-                            minimumInvestment: plan.minimumInvestment,
-                            annualReturn: plan.annualReturnRate,
-                            risk: plan.id == 'PLAN003'
-                                ? 'High'
-                                : plan.id == 'PLAN002'
-                                    ? 'Medium'
-                                    : 'Low',
-                            onTap: () => context.go(AppRoutes.invest),
-                          ),
+                  StaggeredEntrance(
+                    index: 4,
+                    child: QuickActionsRow(
+                      actions: [
+                        QuickActionButton(
+                          icon: Icons.candlestick_chart_outlined,
+                          label: 'Markets',
+                          color: AppColors.brandOrange,
+                          onTap: () => context.go(AppRoutes.invest),
+                        ),
+                        QuickActionButton(
+                          icon: Icons.star_rounded,
+                          label: 'Watchlist',
+                          color: AppColors.yellow,
+                          onTap: () => context.push(AppRoutes.watchlist),
+                        ),
+                        QuickActionButton(
+                          icon: Icons.smart_toy_outlined,
+                          label: 'AI Assist',
+                          color: const Color(0xFF8B5CF6),
+                          onTap: () => context.push(AppRoutes.aiAssistant),
+                        ),
+                        QuickActionButton(
+                          icon: Icons.newspaper_outlined,
+                          label: 'News',
+                          color: AppColors.blue,
+                          onTap: () => context.push(AppRoutes.stockNews),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  StaggeredEntrance(
+                    index: 5,
+                    child: Consumer<StockMarketProvider>(
+                      builder: (context, market, _) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SectionHeader(
+                              title: 'Trending NSE Stocks',
+                              actionLabel: 'View All',
+                              onAction: () => context.go(AppRoutes.invest),
+                            ),
+                            const SizedBox(height: 8),
+                            ...market.trendingStocks.take(4).map((StockModel s) => StockListTile(stock: s)),
+                          ],
                         );
                       },
                     ),
                   ),
                   const SizedBox(height: 24),
-                  const SectionHeader(title: 'Recent Activity'),
+                  StaggeredEntrance(
+                    index: 6,
+                    child: SectionHeader(
+                      title: 'Featured Plans',
+                      actionLabel: 'View All',
+                      onAction: () => context.go(AppRoutes.invest),
+                    ),
+                  ),
                   const SizedBox(height: 12),
-                  ...DummyData.transactions.take(3).map(
+                  StaggeredEntrance(
+                    index: 7,
+                    child: SizedBox(
+                      height: 196,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: provider.featuredPlans.take(3).length,
+                        separatorBuilder: (_, _) => const SizedBox(width: 12),
+                        itemBuilder: (context, index) {
+                          final plan = provider.featuredPlans[index];
+                          return SizedBox(
+                            width: 260,
+                            child: InvestmentCard(
+                              compact: true,
+                              name: plan.name,
+                              minimumInvestment: plan.minimumInvestment,
+                              annualReturn: plan.annualReturnRate,
+                              risk: plan.id == 'PLAN003'
+                                  ? 'High'
+                                  : plan.id == 'PLAN002'
+                                      ? 'Medium'
+                                      : 'Low',
+                              onTap: () async {
+                                if (!await ensureBankVerified(context)) return;
+                                if (context.mounted) context.go(AppRoutes.invest);
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  StaggeredEntrance(
+                    index: 8,
+                    child: const SectionHeader(title: 'Recent Activity'),
+                  ),
+                  const SizedBox(height: 12),
+                  StaggeredEntrance(
+                    index: 9,
+                    child: Column(
+                      children: DummyData.transactions.take(3).map(
                         (txn) => Padding(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: RobinhoodCard(
@@ -164,7 +204,7 @@ class HomeScreen extends StatelessWidget {
                                   decoration: AppDecorations.iconBadge(
                                     txn.type == TransactionType.profit
                                         ? AppColors.green
-                                        : AppColors.blue,
+                                        : AppColors.brandOrange,
                                   ),
                                   child: Icon(
                                     txn.type == TransactionType.profit
@@ -172,7 +212,7 @@ class HomeScreen extends StatelessWidget {
                                         : Icons.swap_horiz_rounded,
                                     color: txn.type == TransactionType.profit
                                         ? AppColors.green
-                                        : AppColors.blue,
+                                        : AppColors.brandOrange,
                                     size: 22,
                                   ),
                                 ),
@@ -206,7 +246,9 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                      ),
+                      ).toList(),
+                    ),
+                  ),
                   const SizedBox(height: 88),
                 ],
               ),
